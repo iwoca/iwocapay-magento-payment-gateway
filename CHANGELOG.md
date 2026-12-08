@@ -1,3 +1,10 @@
+## [2.10.2](https://git.iwoca.co.uk/iwoca/iwocapay/iwocapay-magento-payment-gateway/compare/2.10.1...2.10.2) (2026-12-08)
+
+
+### Bug Fixes
+
+* whitelist iwocapay-static.iwoca.com under script-src-elem ([2025bdb](https://git.iwoca.co.uk/iwoca/iwocapay/iwocapay-magento-payment-gateway/commit/2025bdb318175c09883e54c5153c3391648c8816))
+
 ## [2.10.1](https://git.iwoca.co.uk/iwoca/iwocapay/iwocapay-magento-payment-gateway/compare/2.10.0...2.10.1) (2026-12-08)
 
 

@@ -7,5 +7,10 @@
                 <value id="iwocapay_static" type="host">https://iwocapay-static.iwoca.com</value>
             </values>
         </policy>
+        <policy id="script-src-elem">
+            <values>
+                <value id="iwocapay_static" type="host">https://iwocapay-static.iwoca.com</value>
+            </values>
+        </policy>
     </policies>
 </csp_whitelist>
