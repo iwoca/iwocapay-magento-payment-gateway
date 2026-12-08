@@ -1,3 +1,10 @@
+## [2.10.1](https://git.iwoca.co.uk/iwoca/iwocapay/iwocapay-magento-payment-gateway/compare/2.10.0...2.10.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* stop GitHub release notes re-posting the entire commit history ([bdb3d84](https://git.iwoca.co.uk/iwoca/iwocapay/iwocapay-magento-payment-gateway/commit/bdb3d8457339974b43b4d09cf3666054ca15f839))
+
 # [2.10.0](https://git.iwoca.co.uk/iwoca/iwocapay/iwocapay-magento-payment-gateway/compare/2.9.4...2.10.0) (2026-11-24)
 
 
