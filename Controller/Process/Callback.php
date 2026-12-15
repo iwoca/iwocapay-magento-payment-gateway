@@ -171,6 +171,14 @@ class Callback implements HttpGetActionInterface
         }
 
         $statusCode = $orderResponse->getStatus();
+
+        // Not paid yet, but not failed either: the buyer can still complete it (APPROVED can
+        // take days to draw down). Cancelling here would turn a later payment into
+        // "paid after cancellation"; ReconcileLostPayments finishes the order once it succeeds.
+        if (in_array($statusCode, GetOrderInterface::IN_FLIGHT_STATUS_CODES, true)) {
+            return $this->handleInFlight($redirect, $magentoOrder, $statusCode);
+        }
+
         if ($statusCode !== GetOrderInterface::STATUS_CODE_SUCCESSFUL) {
             $this->addDebugLog(
                 sprintf(
@@ -233,6 +241,44 @@ class Callback implements HttpGetActionInterface
         $redirect->setUrl('/checkout/cart');
 
         return $redirect;
+    }
+
+    /**
+     * The payment is still in progress at iwoca. The order stays in pending payment, so
+     * ReconcileLostPayments can invoice it when iwoca reports it successful (or leave it to
+     * Magento's expiry when it is not). The quote is not reactivated: a live basket next to
+     * a payment that may still complete invites a second payment.
+     *
+     * @param Redirect $redirect
+     * @param Order $order
+     * @param string $statusCode
+     * @return Redirect
+     */
+    private function handleInFlight(Redirect $redirect, Order $order, string $statusCode): Redirect
+    {
+        $this->addDebugLog(
+            sprintf(
+                'iwocaPay callback: status %s for order %s is still in progress, order kept',
+                $statusCode,
+                $order->getIncrementId()
+            )
+        );
+
+        $this->quietly('annotating the in-progress order', function () use ($order, $statusCode) {
+            $order->addCommentToStatusHistory(
+                __('iwocaPay payment still in progress (status %1). Order kept in pending payment.', $statusCode)
+            );
+            $this->orderRepository->save($order);
+        });
+
+        $this->messageManager->addNoticeMessage(
+            __(
+                'Your iwocaPay payment is still being processed. We will confirm your order (%1) once it completes.',
+                $order->getIncrementId()
+            )
+        );
+
+        return $redirect->setPath('/');
     }
 
     /**

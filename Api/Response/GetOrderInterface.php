@@ -24,6 +24,16 @@ interface GetOrderInterface
     public const STATUS_CODE_UNSUCCESSFUL = 'UNSUCCESSFUL';
 
     /**
+     * Statuses the buyer can still move out of themselves. APPROVED is the long
+     * one: buyers are approved within seconds, then take days to draw down.
+     */
+    public const IN_FLIGHT_STATUS_CODES = [
+        self::STATUS_CODE_CREATED,
+        self::STATUS_CODE_PENDING,
+        self::STATUS_CODE_APPROVED,
+    ];
+
+    /**
      * @param string $id
      * @return GetOrderInterface
      */
