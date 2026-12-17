@@ -2,6 +2,7 @@
 
 namespace Iwoca\Iwocapay\Cron;
 
+use Iwoca\Iwocapay\Api\Response\GetOrderInterface;
 use Iwoca\Iwocapay\Model\Config;
 use Iwoca\Iwocapay\Model\IntegrationEventService;
 use Iwoca\Iwocapay\Model\IwocaClientFactory;
@@ -28,10 +29,9 @@ use GuzzleHttp\Exception\GuzzleException;
 class ReconcileLostPayments
 {
     /**
-     * Statuses the buyer can still move out of themselves. APPROVED is the long
-     * one: buyers are approved within seconds, then take days to draw down.
+     * Statuses the buyer can still move out of themselves (shared with the callback).
      */
-    private const IN_FLIGHT_STATUSES = ['CREATED', 'PENDING', 'APPROVED'];
+    private const IN_FLIGHT_STATUSES = GetOrderInterface::IN_FLIGHT_STATUS_CODES;
 
     /**
      * @var OrderFactory
