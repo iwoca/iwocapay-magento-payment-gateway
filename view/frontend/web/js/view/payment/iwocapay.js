@@ -1,9 +1,8 @@
 define([
         'uiComponent',
-        'Magento_Checkout/js/model/payment/renderer-list',
-        'Magento_Checkout/js/model/quote'
+        'Magento_Checkout/js/model/payment/renderer-list'
     ],
-    function (Component, rendererList, quote) {
+    function (Component, rendererList) {
         'use strict';
 
         var config = window.checkoutConfig.payment;
@@ -17,8 +16,6 @@ define([
         }
 
         // - is iwocapay enabled?
-        var payLater = config.iwocapay_paylater;
-        var payNow = config.iwocapay_paynow;
         var shared = config.iwocapay;
         var isActive = shared.isActive;
 
@@ -26,26 +23,18 @@ define([
             return Component.extend({});
         }
 
-        // - verify max and min amounts
-        var grandTotalSegment = quote.totals()?.total_segments?.find(function(s) {
-            return s.code === 'grand_total';
-        });
-        var quoteGrandTotal = grandTotalSegment?.value || 0;
-        var minPayLater = payLater.minAmount;
-        var maxPayLater = payLater.maxAmount;
-        var minPayNow = payNow.minAmount;
-        var maxPayNow = payNow.maxAmount;
+        // Registered regardless of the order total: Magento only builds a renderer for types
+        // in this list, so a method missing here could never appear later. Each renderer hides
+        // itself while the live grand total is outside its min/max.
 
         // - pay later
-        if (quoteGrandTotal >= minPayLater && quoteGrandTotal <= maxPayLater) {
-            rendererList.push({
-                type: 'iwocapay_paylater',
-                component: 'Iwoca_Iwocapay/js/view/payment/method-renderer/iwocapay'
-            });
-        }
+        rendererList.push({
+            type: 'iwocapay_paylater',
+            component: 'Iwoca_Iwocapay/js/view/payment/method-renderer/iwocapay'
+        });
 
         // - pay now
-        if (!shared.isPayLaterOnly && quoteGrandTotal >= minPayNow && quoteGrandTotal <= maxPayNow) {
+        if (!shared.isPayLaterOnly) {
             rendererList.push({
                 type: 'iwocapay_paynow',
                 component: 'Iwoca_Iwocapay/js/view/payment/method-renderer/iwocapay'

@@ -1,3 +1,10 @@
+## [2.10.3](https://git.iwoca.co.uk/iwoca/iwocapay/iwocapay-magento-payment-gateway/compare/2.10.2...2.10.3) (2026-12-17)
+
+
+### Bug Fixes
+
+* show or hide Pay Later as the checkout total changes ([afd9dee](https://git.iwoca.co.uk/iwoca/iwocapay/iwocapay-magento-payment-gateway/commit/afd9dee8985d69852e748bb39640772f82ed6795))
+
 ## [2.10.2](https://git.iwoca.co.uk/iwoca/iwocapay/iwocapay-magento-payment-gateway/compare/2.10.1...2.10.2) (2026-12-08)
 
 
